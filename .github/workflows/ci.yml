@@ -17,7 +17,7 @@ env:
 jobs:
   test:
     name: Test Flask application
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout source code
@@ -38,7 +38,7 @@ jobs:
 
   package:
     name: Build, scan and push Docker image
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: test
     if: github.event_name == 'push'
 
@@ -70,7 +70,7 @@ jobs:
 
   deploy:
     name: Deploy application
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: package
     if: github.event_name == 'push'
 
@@ -91,7 +91,7 @@ jobs:
 
   notify:
     name: Notify Slack
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs:
       - test
       - package
